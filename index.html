@@ -3,157 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS v2.2 - NEXUS NXS STUDIOS</title>
+<title>NEXUS - NXS STUDIOS</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a1a;color:#fff}
-header{background:#12122b;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{font-size:28px;color:#00e5ff}
-header p{font-size:12px;color:#ffcc00}
-.coins{background:#ffcc00;color:#000;padding:8px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:8px}
-nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#1a1a3a}
-nav button{white-space:nowrap;border:0;background:#2a2a55;color:#fff;padding:10px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
-nav button.active{background:#00e5ff;color:#000}
-main{padding:16px;max-width:800px;margin:0 auto;padding-bottom:80px}
-.card{background:#1c1c3d;border-radius:16px;padding:16px;margin-bottom:14px}
-.card h2{margin-bottom:8px}
-.card p{color:#ccc;line-height:1.5;font-size:14px}
-.btn{background:#00e5ff;color:#000;border:0;padding:12px 18px;border-radius:12px;font-weight:bold;cursor:pointer;margin:5px 5px 0 0}
-.btn2{background:#ffcc00;color:#000;border:0;padding:12px 18px;border-radius:12px;font-weight:bold;cursor:pointer;margin:5px 5px 0 0}
-.btn3{background:#ff2d55;color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:bold;cursor:pointer;margin:5px 5px 0 0}
-.hidden{display:none}
-.box-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-.box{background:#2a2a55;height:80px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer}
-input,select{width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0}
-.game-area{background:#000;border-radius:12px;height:220px;position:relative;overflow:hidden;margin-top:10px}
-#car{position:absolute;bottom:10px;left:20px;font-size:40px}
-#obst{position:absolute;bottom:10px;right:-40px;font-size:36px}
-.faq{margin-top:10px;background:#2a2a55;border-radius:12px;overflow:hidden}
-.faq-head{padding:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:bold}
-.faq-body{display:none;padding:0 14px 14px;color:#ddd;line-height:1.5}
-.faq.open .faq-body{display:block}
-.vol{margin-top:10px;background:#2a2a55;border-radius:12px;padding:12px}
-.vol input{margin:0}
-footer{text-align:center;padding:20px;color:#888;font-size:12px}
+body{background:#0a0a1a;color:#fff;min-height:100vh;overflow-x:hidden}
+header{background:#111133;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:32px;color:#00e5ff;text-shadow:0 0 15px #00e5ff;letter-spacing:4px}
+header p{color:#aaa;font-size:13px}
+.hud{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px;background:#1a1a3a}
+.pill{background:#22224d;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:14px;border:1px solid #00e5ff}
+.pill span{color:#00ff88}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;max-width:600px;margin:0 auto}
+.card{background:#1c1c40;border:2px solid #333366;border-radius:15px;padding:20px 10px;text-align:center;cursor:pointer}
+.card:active{transform:scale(.96);border-color:#00e5ff}
+.card b{font-size:38px;display:block}
+.card h3{margin:8px 0 4px}
+.card p{font-size:12px;color:#aaa}
+.screen{display:none;padding:15px;max-width:600px;margin:0 auto}
+.screen.active{display:block}
+.btn{background:#00e5ff;color:#000;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;font-size:16px;width:100%;margin:8px 0;cursor:pointer}
+.btn2{background:#ffcc00;color:#000;border:0;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin:8px 0;cursor:pointer}
+.btn3{background:#333355;color:#fff;border:0;padding:10px;border-radius:10px;width:100%;margin:8px 0;cursor:pointer}
+.back{background:transparent;color:#00e5ff;border:1px solid #00e5ff;padding:8px 15px;border-radius:8px;margin-bottom:10px;cursor:pointer}
+.box{background:#1c1c40;border-radius:15px;padding:15px;text-align:center;margin:10px 0}
+.big{font-size:50px;margin:10px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #444;margin:8px 0;background:#111133;color:#fff;font-size:16px}
+#road{height:180px;background:#222;position:relative;overflow:hidden;border-radius:12px;border:3px solid #fff}
+#car{position:absolute;bottom:15px;left:20px;font-size:45px;transition:left .2s}
+#enemy{position:absolute;bottom:15px;right:20px;font-size:45px}
+.line{position:absolute;top:50%;left:0;right:0;border-top:4px dashed #fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.boxbtn{height:70px;font-size:30px;border-radius:12px;border:0;background:#2a2a55;color:#fff;cursor:pointer}
+.boxbtn:active{background:#00e5ff}
+#judoka{font-size:70px;text-align:center;margin:15px;transition:transform .2s}
+footer{text-align:center;padding:20px;color:#666;font-size:12px}
 </style>
 </head>
 <body>
-<header>
-<h1>🌐 NEXUS <span style="font-size:14px;background:#ff2d55;padding:4px 8px;border-radius:10px;color:#fff">v2.2</span></h1>
-<p>NEXUS NXS STUDIOS apresenta... NEXUS!</p>
-<p style="color:#fff">Onde todos os jogos se conectam!</p>
-<div class="coins">🪙 Moedas: <span id="coins">100</span> | 🏦 Banco: <span id="bank">0</span></div>
-<div class="vol">
-🔊 VOLUME DO TOQUE<br>
-<button class="btn" onclick="volDown()">🔉 Baixinho</button>
-<button class="btn2" onclick="volUp()">🔊 Super Alto</button>
-<input type="range" id="volSlider" min="0" max="100" value="50" oninput="setVol(this.value)">
-<span id="volLabel">Volume: 50%</span>
-</div>
-</header>
-<nav>
-<button onclick="show('home')" id="b-home" class="active">🏠 Início</button>
-<button onclick="show('como')" id="b-como">❓ COMO JOGAR</button>
-<button onclick="show('corrida')" id="b-corrida">🏁 Corrida</button>
-<button onclick="show('estudio')" id="b-estudio">🎸 Estúdio</button>
-<button onclick="show('banco')" id="b-banco">🏦 Banco</button>
-<button onclick="show('mini')" id="b-mini">🎮 Mini Jogos</button>
-<button onclick="show('caixas')" id="b-caixas">🧱 Quebra Caixas</button>
-<button onclick="show('judo')" id="b-judo">🥋 Judô</button>
-<button onclick="show('baloes')" id="b-baloes">🎈 Balões</button>
-</nav>
-<main>
-<div id="home" class="card">
-<h2>🔥 Bem-vindo ao NEXUS v2.2!</h2>
-<p>Uma plataforma onde vários jogos se conectam! Ganhe moedas e guarde no banco!</p><br>
-<button class="btn" onclick="show('como')">❓ COMO JOGAR</button>
-<button class="btn2" onclick="show('corrida')">🏁 Corrida</button>
-<button class="btn3" onclick="show('caixas')">🧱 Caixas</button>
-<div class="card" style="background:#2a2a55;margin-top:14px"><h3>🎁 Bônus Diário</h3><p>+50 moedas!</p><button class="btn2" onclick="bonus()">Pegar +50 🪙</button></div>
+<header><h1>NEXUS</h1><p>NXS STUDIOS • v2.2 CORRIGIDO</p></header>
+<div class="hud">
+<div class="pill">💰 Coins: <span id="coins">500</span></div>
+<div class="pill">⭐ Nível: <span id="level">1</span></div>
+<div class="pill">🏆 Vitórias: <span id="wins">0</span></div>
 </div>
 
-<div id="como" class="card hidden">
-<h2>❓ COMO JOGAR</h2>
-<p>Clique na setinha ⬇️ pra ver a resposta!</p>
-<div class="faq" onclick="this.classList.toggle('open');clickSound()"><div class="faq-head">Como jogar cada jogo? <span>⬇️</span></div><div class="faq-body">🏁 <b>Corrida:</b> Aperte PULAR pra desviar da barreira. Sobreviva 10s e ganhe +20.<br>🎸 <b>Estúdio:</b> Aperte os botões de guitarra, bateria e teclado pra fazer música.<br>🏦 <b>Banco:</b> Deposite suas moedas pra guardar.<br>🎮 <b>Mini Jogos:</b> Adivinhe o número e jogue cara ou coroa.<br>🧱 <b>Quebra Caixas:</b> Clique nas caixas. Cuidado com a bomba!<br>🥋 <b>Judô:</b> Aperte Ippon, Força e Rolamento pra treinar.<br>🎈 <b>Balões:</b> Estoure os balões pra ganhar moedas!</div></div>
-<div class="faq" onclick="this.classList.toggle('open');clickSound()"><div class="faq-head">O que é Keaton Studios? <span>⬇️</span></div><div class="faq-body">Keaton Studios é uma marca que ajudou a fazer os jogos e que teve a ideia de fazer alguns jogos da plataforma <b>NEXUS</b>.</div></div>
-<div class="faq" onclick="this.classList.toggle('open');clickSound()"><div class="faq-head">As moedas depois de dias, eu perco elas? <span>⬇️</span></div><div class="faq-body">Não! Suas moedas ficam salvas no seu celular! Mesmo depois de dias, quando você voltar, elas vão estar lá. E se guardar no Banco, fica ainda mais seguro!</div></div>
+<div id="home" class="menu">
+<div class="card" onclick="openScreen('corrida')"><b>🏁</b><h3>Corrida</h3><p>Corra e ganhe coins</p></div>
+<div class="card" onclick="openScreen('estudio')"><b>🎸</b><h3>Estúdio</h3><p>Crie sua música</p></div>
+<div class="card" onclick="openScreen('banco')"><b>🏦</b><h3>Banco</h3><p>Guarde e multiplique</p></div>
+<div class="card" onclick="openScreen('mini')"><b>🎮</b><h3>Mini Jogos</h3><p>Adivinhe o número</p></div>
+<div class="card" onclick="openScreen('caixas')"><b>🧱</b><h3>Quebra Caixas</h3><p>Quebre e ganhe prêmios</p></div>
+<div class="card" onclick="openScreen('judo')"><b>🥋</b><h3>Judô</h3><p>Lute e suba de faixa</p></div>
 </div>
 
-<div id="corrida" class="card hidden">
-<h2>🏁 Corrida NEXUS</h2><p>Desvie! Sobreviva 10s = +20 moedas!</p>
-<div class="game-area"><div id="car">🏎️</div><div id="obst">🚧</div><div id="score" style="padding:10px">Tempo: 0s</div></div>
-<button class="btn" onclick="startRace();clickSound()">▶️ Começar</button>
-<button class="btn3" onclick="jumpCar();clickSound()">⬆️ PULAR</button>
-</div>
+<!-- CORRIDA -->
+<div id="corrida" class="screen">
+<button class="back" onclick="goHome()">← Voltar</button>
+<h2>🏁 Corrida NEXUS</h2>
+<div class="box"><div id="road"><div class="line"></div><div id="car">🏎️</div><div id="enemy">🚗</div></div>
+<p id="raceMsg" style="margin:10px">Aperte CORRER para acelerar!</p>
+<p>Velocidade: <span id="speed">0</span> km/h</p>
+<button class="btn" onclick="runRace()">🏁 CORRER!</button>
+<button class="btn2" onclick="turbo()">⚡ TURBO +50 (Custa 20 coins)</button>
+</div></div>
 
-<div id="estudio" class="card hidden">
-<h2>🎸 Estúdio NXS</h2><p>Faça sua música!</p>
-<button class="btn" onclick="playNote('🎸 Guitarra!')">🎸 Guitarra</button>
-<button class="btn2" onclick="playNote('🥁 Bateria!')">🥁 Bateria</button>
-<button class="btn3" onclick="playNote('🎹 Teclado!')">🎹 Teclado</button>
-<button class="btn" onclick="playNote('🎤 Voz! +10')">🎤 Cantar +10</button>
-<p id="studioOut" style="margin-top:12px;font-size:20px">🎵 ...</p>
-</div>
+<!-- ESTUDIO -->
+<div id="estudio" class="screen">
+<button class="back" onclick="goHome()">← Voltar</button>
+<h2>🎸 Estúdio NEXUS</h2>
+<div class="box"><div class="big">🎤🎸🥁</div>
+<input id="songName" placeholder="Nome da sua música...">
+<select id="style"><option>🎸 Rock</option><option>🎤 Funk</option><option>🎹 Pop</option><option>🎧 Trap</option></select>
+<button class="btn" onclick="makeSong()">🎵 LANÇAR MÚSICA (+100 coins)</button>
+<p id="songMsg">Sua música vai bombar!</p></div></div>
 
-<div id="banco" class="card hidden">
-<h2>🏦 Banco NEXUS</h2><p>Mão: <b id="bankCoins">100</b> | Banco: <b id="bankSave">0</b></p>
-<input type="number" id="bankVal" value="50">
-<button class="btn" onclick="deposit()">Depositar ⬇️</button>
-<button class="btn2" onclick="withdraw()">Sacar ⬆️</button>
-</div>
+<!-- BANCO -->
+<div id="banco" class="screen">
+<button class="back" onclick="goHome()">← Voltar</button>
+<h2>🏦 Banco NEXUS</h2>
+<div class="box"><div class="big">💰</div><p>Saldo no Banco: <b id="bankBal">0</b> coins</p>
+<input id="bankVal" type="number" placeholder="Quanto quer depositar?" value="100">
+<button class="btn" onclick="deposit()">💰 DEPOSITAR</button>
+<button class="btn2" onclick="invest()">📈 INVESTIR (Dobra em 10s!)</button>
+<p id="bankMsg">Seu dinheiro rende aqui!</p></div></div>
 
-<div id="mini" class="card hidden">
-<h2>🎮 Mini Jogos</h2><p><b>Adivinhe o número (1 a 10)</b></p>
-<input type="number" id="guess" placeholder="Seu palpite">
-<button class="btn" onclick="guessGame()">Tentar! +30 se acertar</button><p id="guessOut"></p><hr style="margin:12px 0;border-color:#333">
-<p><b>Cara ou Coroa</b></p><button class="btn2" onclick="coinFlip('cara')">Cara</button><button class="btn" onclick="coinFlip('coroa')">Coroa</button><p id="flipOut"></p>
-</div>
+<!-- MINI -->
+<div id="mini" class="screen">
+<button class="back" onclick="goHome()">← Voltar</button>
+<h2>🎮 Mini Jogos</h2>
+<div class="box"><p>Estou pensando em um número de 1 a 10!</p><p class="big">🤔</p>
+<input id="guess" type="number" placeholder="Seu palpite 1-10">
+<button class="btn" onclick="guessGame()">🎯 TENTAR (+50 coins se acertar)</button>
+<p id="guessMsg"></p></div></div>
 
-<div id="caixas" class="card hidden">
-<h2>🧱 Quebra Caixas</h2><p>Quebre e ganhe! Cuidado com a 💣</p><div class="box-grid" id="boxes"></div><button class="btn" onclick="makeBoxes()">🔄 Novas Caixas</button>
-</div>
+<!-- CAIXAS -->
+<div id="caixas" class="screen">
+<button class="back" onclick="goHome()">← Voltar</button>
+<h2>🧱 Quebra Caixas</h2>
+<div class="box"><p>Clique em uma caixa! Uma tem prêmio grande!</p>
+<div class="grid">
+<button class="boxbtn" onclick="breakBox(this)">📦</button>
+<button class="boxbtn" onclick="breakBox(this)">📦</button>
+<button class="boxbtn" onclick="breakBox(this)">📦</button>
+<button class="boxbtn" onclick="breakBox(this)">📦</button>
+<button class="boxbtn" onclick="breakBox(this)">📦</button>
+<button class="boxbtn" onclick="breakBox(this)">📦</button>
+</div><p id="boxMsg"></p>
+<button class="btn3" onclick="resetBoxes()">🔄 Novas Caixas</button></div></div>
 
-<div id="judo" class="card hidden">
-<h2>🥋 Judô NEXUS</h2><p>Cada golpe +5!</p><div style="font-size:70px;text-align:center">🥋🧍</div>
-<button class="btn" onclick="judoMove('🥋 IPPON!')">🥋 Ippon</button><button class="btn2" onclick="judoMove('💪 Força!')">💪 Força</button><button class="btn3" onclick="judoMove('🤸 Rolamento!')">🤸 Rolamento</button><p id="judoOut"></p>
-</div>
+<!-- JUDO -->
+<div id="judo" class="screen">
+<button class="back" onclick="goHome()">← Voltar</button>
+<h2>🥋 Judô NEXUS</h2>
+<div class="box"><div id="judoka">🥋</div><p>Faixa atual: <b id="belt">Branca</b></p><p>Seu poder: <b id="power">10</b> | Inimigo: <b id="enemyPower">12</b></p>
+<button class="btn" onclick="fight()">🥋 LUTAR!</button>
+<button class="btn2" onclick="train()">💪 TREINAR (+5 poder, custa 30)</button>
+<p id="judoMsg">Treine para vencer!</p></div></div>
 
-<div id="baloes" class="card hidden">
-<h2>🎈 Balões NEXUS</h2><p>Estoure os balões! Cada um +5!</p>
-<button class="btn" onclick="makeBaloes()">🎈 Soltar Balões</button>
-<div class="game-area" id="balaoArea"></div>
-</div>
-</main>
-<footer>NEXUS NXS STUDIOS © 2026 - NEXUS v2.2 - Conexão de Jogos | Em parceria com Keaton Studios</footer>
+<footer>NEXUS • NXS STUDIOS • Feito para jogar no celular e no PC</footer>
 <script>
-let coins=parseInt(localStorage.getItem('nx_coins')||'100');
-let bank=parseInt(localStorage.getItem('nx_bank')||'0');
-let vol=0.5;
-let audioCtx=null;
-function clickSound(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator();let g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=600;g.gain.value=vol;o.start();o.stop(audioCtx.currentTime+0.08)}catch(e){}}
-function setVol(v){vol=v/100;document.getElementById('volLabel').textContent='Volume: '+v+'%';clickSound()}
-function volUp(){vol=1;document.getElementById('volSlider').value=100;document.getElementById('volLabel').textContent='Volume: 100% - SUPER ALTO 🔊';clickSound()}
-function volDown(){vol=0.1;document.getElementById('volSlider').value=10;document.getElementById('volLabel').textContent='Volume: 10% - Baixinho 🔉';clickSound()}
-function save(){localStorage.setItem('nx_coins',coins);localStorage.setItem('nx_bank',bank);update()}
-function update(){document.getElementById('coins').textContent=coins;document.getElementById('bank').textContent=bank;document.getElementById('bankCoins').textContent=coins;document.getElementById('bankSave').textContent=bank}
-function add(c){coins+=c;save();clickSound();alert('Você ganhou +'+c+' moedas! 🪙 Total: '+coins)}
-function show(id){clickSound();document.querySelectorAll('main > div').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById('b-'+id).classList.add('active')}
-function bonus(){add(50)}
-function playNote(t){document.getElementById('studioOut').textContent=t;clickSound();if(t.includes('+10'))add(10)}
-function deposit(){let v=parseInt(document.getElementById('bankVal').value||0);if(v>0&&v<=coins){coins-=v;bank+=v;save();clickSound()}else alert('Valor inválido!')}
-function withdraw(){let v=parseInt(document.getElementById('bankVal').value||0);if(v>0&&v<=bank){bank-=v;coins+=v;save();clickSound()}else alert('Sem saldo!')}
+let coins=500, wins=0, bank=0, power=10, speed=0, pos=20;
+let belts=["Branca","Amarela","Laranja","Verde","Azul","Marrom","Preta"];
+let beltIdx=0;
+function update(){document.getElementById('coins').textContent=coins;document.getElementById('wins').textContent=wins;document.getElementById('level').textContent=Math.floor(coins/500)+1;document.getElementById('bankBal').textContent=bank;document.getElementById('power').textContent=power;document.getElementById('belt').textContent=belts[beltIdx];}
+function openScreen(id){document.getElementById('home').style.display='none';document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function goHome(){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('home').style.display='grid';}
+function runRace(){speed=Math.floor(Math.random()*120)+40;pos+=speed/4;if(pos>220){pos=20;coins+=80;wins++;document.getElementById('raceMsg').textContent='🏆 VOCÊ VENCEU! +80 coins!';}else{document.getElementById('raceMsg').textContent='Você correu a '+speed+' km/h! Continue!';}document.getElementById('car').style.left=pos+'px';document.getElementById('speed').textContent=speed;update();}
+function turbo(){if(coins>=20){coins-=20;pos+=50;coins+=40;document.getElementById('raceMsg').textContent='⚡ TURBO! Você voou! +40 coins';document.getElementById('car').style.left=pos+'px';update();}else alert('Sem coins! Jogue mais!');}
+function makeSong(){let n=document.getElementById('songName').value||'Hit NEXUS';let s=document.getElementById('style').value;coins+=100;wins++;document.getElementById('songMsg').textContent='🔥 "'+n+'" ('+s+') BOMBOU! +100 coins!';update();}
+function deposit(){let v=parseInt(document.getElementById('bankVal').value)||0;if(v>0&&v<=coins){coins-=v;bank+=v;document.getElementById('bankMsg').textContent='✅ Depositado '+v+' coins!';}else document.getElementById('bankMsg').textContent='❌ Valor inválido ou sem saldo!';update();}
+function invest(){if(bank>=50){document.getElementById('bankMsg').textContent='⏳ Investindo... aguarde 10s...';setTimeout(()=>{bank=bank*2;document.getElementById('bankMsg').textContent='💰 INVESTIMENTO DOBROU! Banco: '+bank;update();},5000);}else document.getElementById('bankMsg').textContent='❌ Precisa ter 50+ no banco!';}
 let secret=Math.floor(Math.random()*10)+1;
-function guessGame(){let g=parseInt(document.getElementById('guess').value);if(g===secret){document.getElementById('guessOut').textContent='ACERTOU! +30 🎉';add(30);secret=Math.floor(Math.random()*10)+1}else document.getElementById('guessOut').textContent='Errou! Era '+secret+'. Tenta de novo!';clickSound()}
-function coinFlip(pick){let r=Math.random()<0.5?'cara':'coroa';if(r===pick){document.getElementById('flipOut').textContent='Deu '+r+'! +15!';add(15)}else document.getElementById('flipOut').textContent='Deu '+r+'. Perdeu!';clickSound()}
-function makeBoxes(){let el=document.getElementById('boxes');el.innerHTML='';for(let i=0;i<9;i++){let d=document.createElement('div');d.className='box';d.textContent='📦';d.onclick=()=>{clickSound();if(Math.random()<0.2){d.textContent='💣';alert('BOOM! -10');coins=Math.max(0,coins-10);save()}else{d.textContent='🎁';add(10)}};el.appendChild(d)}}
-makeBoxes();
-function judoMove(t){document.getElementById('judoOut').textContent=t;add(5)}
-let raceTimer=null,raceTime=0,carY=10;
-function startRace(){raceTime=0;let obst=document.getElementById('obst');obst.style.right='-40px';clearInterval(raceTimer);raceTimer=setInterval(()=>{raceTime++;document.getElementById('score').textContent='Tempo: '+raceTime+'s';let r=parseInt(obst.style.right||'-40');r+=25;if(r>380)r=-40;obst.style.right=r+'px';if(r>320&&r<360&&carY<30){clearInterval(raceTimer);alert('BATEU!')}if(raceTime>=10){clearInterval(raceTimer);alert('Venceu! +20');add(20)}},200)}
-function jumpCar(){carY=70;document.getElementById('car').style.bottom=carY+'px';setTimeout(()=>{carY=10;document.getElementById('car').style.bottom='10px'},500)}
-function makeBaloes(){let area=document.getElementById('balaoArea');area.innerHTML='';for(let i=0;i<6;i++){let b=document.createElement('div');b.className='balao';b.textContent='🎈';b.style.left=(Math.random()*80)+'%';b.style.top=(Math.random()*70)+'%';b.onclick=()=>{b.textContent='💥';clickSound();add(5);setTimeout(()=>b.remove(),300)};area.appendChild(b)}}
+function guessGame(){let g=parseInt(document.getElementById('guess').value);if(g===secret){coins+=50;wins++;document.getElementById('guessMsg').textContent='🎉 ACERTOU! Era '+secret+'! +50 coins!';secret=Math.floor(Math.random()*10)+1;}else if(g<secret){document.getElementById('guessMsg').textContent='🔼 É MAIOR que '+g+'! Tenta de novo!';}else{document.getElementById('guessMsg').textContent='🔽 É MENOR que '+g+'! Tenta de novo!';}update();}
+function breakBox(el){let r=Math.random();if(r>0.7){coins+=120;el.textContent='💎';document.getElementById('boxMsg').textContent='💎 JACKPOT! +120 coins!';}else if(r>0.3){coins+=30;el.textContent='🪙';document.getElementById('boxMsg').textContent='🪙 +30 coins!';}else{el.textContent='💣';document.getElementById('boxMsg').textContent='💣 Ops! Bomba! -10 coins';coins=Math.max(0,coins-10);}el.disabled=true;update();}
+function resetBoxes(){document.querySelectorAll('.boxbtn').forEach(b=>{b.textContent='📦';b.disabled=false;});document.getElementById('boxMsg').textContent='';}
+function fight(){let ep=Math.floor(Math.random()*20)+8;document.getElementById('enemyPower').textContent=ep;if(power>=ep){wins++;coins+=70;document.getElementById('judoMsg').textContent='🏆 VOCÊ VENCEU! +70 coins!';document.getElementById('judoka').style.transform='scale(1.3) rotate(10deg)';if(wins%3===0&&beltIdx<6){beltIdx++;document.getElementById('judoMsg').textContent+=' 🥋 SUBIU PARA FAIXA '+belts[beltIdx].toUpperCase()+'!';}}else{document.getElementById('judoMsg').textContent='😢 Perdeu! Treine mais! Inimigo tinha '+ep;document.getElementById('judoka').style.transform='scale(0.8)';}setTimeout(()=>document.getElementById('judoka').style.transform='scale(1)',400);update();}
+function train(){if(coins>=30){coins-=30;power+=5;document.getElementById('judoMsg').textContent='💪 Treinou! Poder agora é '+power;update();}else alert('Precisa de 30 coins!');}
 update();
 </script>
 </body>
-  </html>
+</html>
+                                                                                                                                    </html>
